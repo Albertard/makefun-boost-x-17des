@@ -30,10 +30,12 @@ if (accounts.size !== 1) throw new Error("all posts must share one X account");
 
 mkdirSync(outDir, { recursive: true });
 writeFileSync(join(outDir, "POSTS.json"), JSON.stringify({ posts }, null, 2) + "\n");
+const ids = [...seen].sort();
 const receipt = [
   "boost-x-daily-20261217-2000",
   `account @${[...accounts][0]}`,
   `posts ${posts.length} distinct ${seen.size}`,
+  `ids ${ids.join(",")}`,
   ...posts.map((p, i) => `${i + 1}. ${p as string}`),
   "",
 ].join("\n");
